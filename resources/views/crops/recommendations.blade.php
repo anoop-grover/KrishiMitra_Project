@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Crop Recommendations')
+@section('content')
+<section class="grid grid-2"><div class="card"><h1>Crop recommendations</h1><form method="GET" action="{{ route('crops.recommendations') }}"><div class="field"><label>Soil</label><select name="soil_type">@foreach(['Clay','Loamy','Sandy','Black','Alluvial'] as $v)<option>{{ $v }}</option>@endforeach</select></div><div class="field"><label>Season</label><select name="season">@foreach(['Kharif','Rabi','Zaid'] as $v)<option>{{ $v }}</option>@endforeach</select></div><div class="field"><label>Rainfall mm</label><input type="number" name="rainfall_mm" value="{{ request('rainfall_mm',600) }}"></div><div class="field"><label>Temperature C</label><input type="number" name="temperature_c" value="{{ request('temperature_c',28) }}"></div><button class="btn">Recommend</button></form></div><div class="card"><h2>Results</h2>@forelse($recommendations as $item)<p><strong>{{ $item['crop']->name }}</strong> <span class="badge">{{ $item['score'] }}%</span><br>{{ $item['reason'] }}</p>@empty<p>Enter conditions to get recommendations.</p>@endforelse</div></section>
+@endsection
